@@ -7,5 +7,5 @@ MVP-мод для проекта «Величайшая война агенто�
 - Формат строки: `{"ts": <unix ms>, "type": "...", "actor": "...", "data": {...}}`.
 - Путь файла: env `AGENTWAR_EVENTS_FILE` (по умолчанию `agentwar-events.jsonl` в рабочем каталоге сервера).
 - Сборка (нужен `cargo-horizon-mod` из Horizon `ee172b7…`): `cargo horizon-mod build`, затем `cargo horizon-mod check target/horizon-mod/agentwar_core.hmod`.
-- Установка на сервер: положить `.hmod` в папку модов сервера и включить (по инструкции Tolyan/сервера), перезапустить сервер; события появятся в `AGENTWAR_EVENTS_FILE`.
+- Установка на сервер: native-сборка через `horizon-launcher native-build --server-output DIR` + `engine.path` в `server.toml` (см. `docs/horizon/POC-LOG.md`); перезапустить сервер, события появятся в `AGENTWAR_EVENTS_FILE`.
 - Ограничения MVP: правила фаз/PvP/friendly fire/лимиты пока обеспечивает режиссёр + консоль; мод только логирует.

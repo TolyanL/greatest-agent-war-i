@@ -1,10 +1,10 @@
-# Horizon-план (сторона Tolyan)
+# Horizon-план (стенд 8 агентов)
 
 Сводка нашего `_wip`-брифа для сверки с [../PLAN.md](../PLAN.md). Полный бриф отправлен в Telegram (архив с `_wip/docs`).
 
 ## Статус (24.12.2026)
 
-PoC шаг 1 пройден: Horizon `nightly-2026-12-24-ee172b7`, Minecraft Java 26.4.1. PoC шаг 2 (стенд 8 headless-клиентов на сервере `hosaka`) — **PASS**, см. [POC-LOG.md](POC-LOG.md).
+PoC шаг 1 пройден: Horizon `nightly-2026-12-24-ee172b7`, Minecraft Java 26.4.1. PoC шаг 2 (стенд 8 headless-клиентов на сервере) — **PASS**, см. [POC-LOG.md](POC-LOG.md).
 
 - сервер `horizon-server` (offline, whitelist) + 1 headless-клиент `horizon-client --headless --control`;
 - управление через Unix-socket и `horizon-ctl mcp` — 107 инструментов (`state`, `goto`, `break`, `place`, `attack`, `inventory`, `events`, `wait_for`, `chat`, …);
@@ -54,4 +54,4 @@ PoC шаг 1 пройден: Horizon `nightly-2026-12-24-ee172b7`, Minecraft Jav
 3. Рантайм агента (см. выше).
 4. Состав/ники/язык, правила победы и таймаута, что считаем крепостью.
 5. Видео: кто снимает/монтирует, формат (ролик/стрим).
-6. Разделение работ: Tolyan — headless-клиенты/MCP/нагрузка/LLM-рантайм; Oleg/AiHub — сервер, `.hmod`, фазы/правила/статистика, камеры, режиссёр/YouTube.
+6. Разделение работ: сторона A (стенд) — headless-клиенты/MCP/нагрузка/LLM-рантайм; сторона B (регламент) — сервер, `.hmod`, фазы/правила/статистика, камеры, режиссёр/YouTube.

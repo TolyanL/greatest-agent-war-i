@@ -56,6 +56,15 @@
 - На сервере 15 GiB RAM (в разговоре приписывали 16) — по факту; без остановки ARK свободно было 1.2 GiB, не хватило бы 8 клиентам.
 - GPU RTX 2060 6 ГБ (не 7).
 
+## Проверки spectator / чата / админ-команд
+
+- `horizon-server cmd "gamemode spectator Agent01"` → работает; `state` показывает `gamemode=spectator`, `screen=playing`.
+- **Spectator не блокирует движение:** `goto` в spectator выполнился (`arrived=true`) — для permadeath одного spectator недостаточно, режиссёр обязан глушить LLM-сессию/клиент выбывшего агента (подтверждено).
+- `break` в spectator не возвращает ошибку доступа, а висит до таймаута (`timed out waiting for the game's reply`), следующая команда получает `busy with break`; лечится `horizon-ctl stop` (после `stop`: `busy=None`, `ok=true`). Учесть в режиссёре: при выбывании — `stop` + смена режима + остановка сессии.
+- `tp`/`setblock` через `horizon-server cmd` работают (админ-инструменты режиссёра; агентам не давать).
+- `chat` агента: `{"ok":true}`; `horizon-server cmd "say ..."` доставляет объявление в `messages` (`<Agent01> test hello`, `[Not Secure] [Server] Server announcement`).
+- После тестов Agent01 возвращён в survival, `tp` обратно на базу, OP снят.
+
 ## Что дальше
 
 - Deploy `.hmod agentwar-core` + режиссёра (Ai Hub) на `~/aw` и проверить счёт статистики/ивентов.
